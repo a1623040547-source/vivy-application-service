@@ -15,3 +15,15 @@ The optional example in `examples/news.cjs` consumes the active dispatch interfa
 ## Verification
 
 Run `python3 -B tests/verify.py /path/to/Vivy /path/to/json.jar` with JDK 17+ and Node. An optional third argument names an existing directory for synthetic pages. The host catalog and worker run unchanged with simulated device transport. Use `python3 -B tests/trace.py RUN PAGES` on an isolated News trace to verify publication and readback separately from UI inspection.
+
+## Android 1303
+
+In Skill Creator, inspect this repository at tag `v1.0.0` and pin the resolved commit and inspected digest for `install_data`. Require `id=application_service`, `dataOnly=true` and `hostChanges=false`. Example active call:
+
+```json
+{"namespace":"application_service","action":"run","args":{"name":"headlines","args":{"source":"science"}}}
+```
+
+Disable the package under Skill Creator → Installed skills and sources. Cancel scheduled work separately by its schedule ID. Scheduling needs an authorized connection. A refresh must check availability again and compare the current News revision before writing. It does not fetch new articles from the internet. Updating a page can leave the previous version available for rollback.
+
+For the isolated Android trace run `python3 -B tests/phone.py RUN` on the local evidence directory. The test used real public installation, Skill dispatch and Android jobs with a controlled model and a desktop page renderer. It checks cancellation and two one-shot jobs, not long-term periodic delivery. Keep device traces and connection details outside this repository.
