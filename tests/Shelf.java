@@ -38,6 +38,15 @@ public final class Shelf {
     RuntimePackages pinned=first.install(consumer(v1.version));
     reject("referenced",()->pinned.change(ID,v1.digest,false));
     reject("referenced",()->pinned.install(v2));
+    RuntimePackages muted=first.change(ID,v1.digest,false);
+    RuntimePackages restart=new RuntimePackages(muted.install(v2).records.toString());
+    if(restart.records.getJSONObject(ID).getBoolean("enabled") || restart.active.length()!=0)
+      throw new AssertionError("Update reactivated a disabled service");
+    reject("stale",()->restart.change(ID,v1.digest,true));
+    RuntimePackages restored=restart.change(ID,v2.digest,true);
+    if(restored.active.length()==0)throw new AssertionError("Explicit enable failed");
+    RuntimePackages removed=restored.change(ID,v2.digest,null);
+    reject("stale",()->removed.change(ID,v2.digest,true));
     RuntimePackages updated=first.install(v2);
     reject("stale",()->updated.change(ID,v1.digest,false));
     RuntimePackages off=updated.change(ID,v2.digest,false);

@@ -30,6 +30,17 @@ for (const r of results) {
   assert.ok(r.items.length)
   for (const a of r.items) assert.ok(!html.includes(a.title)&&shows(nodes,a.title))
 }
+for (const [status,items,expected] of [
+  ['empty', [], 'No headlines.'],
+  ['unavailable', [], 'Source unavailable.'],
+  ['empty', results[0].items, 'Source unavailable.'],
+  ['ok', [], 'Source unavailable.']
+]) {
+  const list=render({...asset,results:[{...results[0],status,items},results[1]]})
+  assert.ok(shows(list,expected),status+' should display '+expected)
+  assert.ok(!shows(list,results[0].items[0].title))
+  assert.ok(shows(list,results[1].items[0].title))
+}
 const arts=nodes.find(n=>n.textContent==='Hide arts')
 const science=nodes.find(n=>n.textContent==='Hide science')
 arts.onclick()

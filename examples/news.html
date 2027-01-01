@@ -37,7 +37,8 @@ function draw(data){
    setTimeout(()=>draw(data),0)
   }
   if(hidden)return
-  if(item?.api!==1||item.source!==id||item.status!=='ok'||!Array.isArray(item.items)){
+  if(item?.api!==1||item.source!==id||!Array.isArray(item.items)||
+     item.status!==(item.items.length?'ok':'empty')){
    element(section,'p','Source unavailable.')
    return
   }
