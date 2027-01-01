@@ -1,0 +1,3 @@
+<feed xmlns="http://www.w3.org/2005/Atom"><title>Example Arts</title>
+<entry><title>New print studio opens</title><link rel="self" href="https://arts.example.org/feed"/><link href="https://arts.example.org/studio"/></entry>
+</feed>

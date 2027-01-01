@@ -1,0 +1,13 @@
+{
+  "id": "application_service",
+  "schema": 2,
+  "hostApi": 1,
+  "runtime": "runtime",
+  "version": "1.0.0",
+  "name": "Application Service",
+  "description": "Read public RSS and Atom snapshots offline.",
+  "tools": {
+    "sources": "sources.json",
+    "headlines": "headlines.json"
+  }
+}

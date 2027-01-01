@@ -1,0 +1,22 @@
+{
+  "description": "List available public feed IDs and protocol version.",
+  "inputs": {},
+  "steps": [
+    {
+      "op": "json.parse",
+      "value": "{\"api\": 1, \"sources\": [\"arts\", \"science\"]}"
+    }
+  ],
+  "tests": [
+    {
+      "args": {},
+      "expect": {
+        "api": 1,
+        "sources": [
+          "arts",
+          "science"
+        ]
+      }
+    }
+  ]
+}
