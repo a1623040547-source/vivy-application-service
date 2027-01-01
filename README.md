@@ -27,3 +27,17 @@ In Skill Creator, inspect this repository at tag `v1.0.0` and pin the resolved c
 Disable the package under Skill Creator → Installed skills and sources. Cancel scheduled work separately by its schedule ID. Scheduling needs an authorized connection. A refresh must check availability again and compare the current News revision before writing. It does not fetch new articles from the internet. Updating a page can leave the previous version available for rollback.
 
 For the isolated Android trace run `python3 -B tests/phone.py RUN` on the local evidence directory. The test used real public installation, Skill dispatch and Android jobs with a controlled model and a desktop page renderer. It checks cancellation and two one-shot jobs, not long-term periodic delivery. Keep device traces and connection details outside this repository.
+
+## Local reader · Vivy 1305+
+
+Install the pinned data Skill above. Use the unchanged contents of [news.html](examples/news.html)
+as the HTML argument of vivy_application create (id news_actual, name News).
+Open Applications → News. The page holds no headlines. Its local token requests
+headlines for arts and science from application_service 1.0.0 on each open.
+The installed JSON tools produce an ephemeral UTF-8 data asset. No desktop renderer,
+network calls, model or background timer participates in reading. The feeds are fixtures,
+not live subscriptions. Replace the pinned version and test the schema before changing provider.
+Bits 0 and 1 hide arts and science respectively on this device. Retain their meaning on
+page updates. Changing the reader title preserves these flags. Removing News clears them.
+Turning the Skill off leaves the package on disk but returns no articles to the reader.
+Run python3 -B tests/local_view.py RUN against the isolated Android upgrade trace.

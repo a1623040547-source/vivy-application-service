@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+body{font:16px/1.45 system-ui;margin:20px;color:#202122}header,section{padding:14px 0;border-bottom:1px solid #ccc}
+header{font:600 25px Georgia,serif}h2{font-size:17px;margin:0;display:flex;align-items:center;justify-content:space-between}
+a{font:500 15px/48px system-ui;color:#365746;padding:0 12px}p{margin:7px 0;overflow-wrap:anywhere}small{color:#555}
+</style>
+<header>Field edition</header>
+<main>Local data unavailable. Open this application in Vivy.</main>
+<script>
+const asset='{{local:eyJza2lsbCI6ImFwcGxpY2F0aW9uX3NlcnZpY2UiLCJ2ZXJzaW9uIjoiMS4wLjAiLCJjYWxscyI6W3sibmFtZSI6ImhlYWRsaW5lcyIsImFyZ3MiOnsic291cmNlIjoiYXJ0cyJ9fSx7Im5hbWUiOiJoZWFkbGluZXMiLCJhcmdzIjp7InNvdXJjZSI6InNjaWVuY2UifX1dfQ}}',main=document.querySelector('main')
+function element(parent,name,text){
+ const el=document.createElement(name)
+ el.textContent=text
+ parent.append(el)
+ return el
+}
+function draw(data){
+ main.replaceChildren()
+ if(data.status!=='ok'){
+  element(main,'p',({missing:'Install Application Service.',disabled:'Application Service is off.',version_changed:'Update the application for this service version.'})[data.status]||'Service unavailable.')
+  element(main,'small','No saved articles are displayed.')
+  return
+ }
+ element(main,'p','Offline edition · Sample feeds')
+ const ids=['arts','science']
+ ids.forEach((id,index)=>{
+  const item=data.results[index],bit=1<<index
+  const section=element(main,'section','')
+  const title=element(section,'h2',id==='arts'?'Arts':'Science')
+  const hidden=(data.flags&bit)!==0
+  const link=element(title,'a',hidden?'Show '+id:'Hide '+id)
+  link.href='vivy-flags:'+(data.flags^bit)
+  link.onclick=()=>{
+   data.flags^=bit
+   link.href='vivy-flags:'+data.flags
+   setTimeout(()=>draw(data),0)
+  }
+  if(hidden)return
+  if(item?.api!==1||item.source!==id||item.status!=='ok'||!Array.isArray(item.items)){
+   element(section,'p','Source unavailable.')
+   return
+  }
+  for(const article of item.items)element(section,'p',article.title)
+  if(!item.items.length)element(section,'p','No headlines.')
+ })
+ element(main,'p','')
+ element(main,'small','Application Service '+data.version+' · '+data.digest.slice(0,10))
+}
+if(!asset.startsWith('{')) draw(JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(asset),c=>c.charCodeAt(0)))))
+</script></html>
